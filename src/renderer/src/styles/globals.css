@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary:   #12141a;
+    --bg-secondary: #1a1d23;
+    --bg-tertiary:  #16181f;
+    --border:       #2a2d35;
+    --text-primary: #e2e8f0;
+    --text-muted:   #64748b;
+    --accent:       #3b82f6;
+  }
+
+  body {
+    @apply bg-surface-300 text-slate-200 font-sans antialiased;
+    font-size: 13px;
+  }
+}
+
+@layer components {
+  .toolbar-btn {
+    @apply flex items-center gap-1.5 px-2 py-1 rounded text-slate-300 hover:bg-white/10 hover:text-white transition-colors text-xs font-medium select-none cursor-pointer;
+  }
+
+  .toolbar-btn.active {
+    @apply bg-accent-blue/20 text-accent-blue;
+  }
+
+  .panel {
+    @apply bg-surface-200 border border-border;
+  }
+
+  .panel-header {
+    @apply px-3 py-2 border-b border-border text-xs font-semibold text-slate-400 uppercase tracking-wider select-none;
+  }
+
+  .tree-item {
+    @apply flex items-center gap-2 px-3 py-1 text-xs text-slate-300 hover:bg-white/5 cursor-pointer rounded transition-colors;
+  }
+
+  .tree-item.selected {
+    @apply bg-accent-blue/15 text-accent-blue;
+  }
+
+  .input-field {
+    @apply bg-surface-300 border border-border rounded px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-accent-blue focus:ring-1 focus:ring-accent-blue/30 transition-colors;
+  }
+
+  .btn-primary {
+    @apply px-3 py-1.5 bg-accent-blue hover:bg-blue-500 text-white text-xs font-semibold rounded transition-colors;
+  }
+
+  .btn-secondary {
+    @apply px-3 py-1.5 bg-surface-300 hover:bg-surface-200 border border-border text-slate-300 text-xs font-semibold rounded transition-colors;
+  }
+
+  .btn-danger {
+    @apply px-3 py-1.5 bg-red-600/80 hover:bg-red-600 text-white text-xs font-semibold rounded transition-colors;
+  }
+
+  .status-dot {
+    @apply w-2 h-2 rounded-full;
+  }
+  .status-dot.ok    { @apply bg-green-500; }
+  .status-dot.warn  { @apply bg-yellow-500; }
+  .status-dot.error { @apply bg-red-500; }
+  .status-dot.idle  { @apply bg-slate-500; }
+}
+
+/* Three.js canvas */
+canvas.viewport-canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  outline: none;
+}
+
+/* Resizable panel handles */
+[data-panel-resize-handle-id] {
+  background: var(--border);
+  transition: background 0.15s;
+}
+[data-panel-resize-handle-id]:hover,
+[data-panel-resize-handle-id][data-resize-handle-active] {
+  background: var(--accent);
+}
